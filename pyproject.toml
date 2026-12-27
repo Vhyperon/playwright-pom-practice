@@ -1,0 +1,18 @@
+[project]
+name = "playwright-pom-practice"
+version = "0.1.0"
+description = "Guided Playwright Python + Page Object Model (POM) practice suite targeting SauceDemo"
+requires-python = ">=3.10"
+dependencies = [
+    "pytest>=8.0.0",
+    "playwright>=1.49.0",
+    "pytest-playwright>=0.6.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--base-url https://www.saucedemo.com --tracing retain-on-failure --screenshot only-on-failure"
+markers = [
+    "smoke: Quick critical-path checks",
+    "exercise: Practice exercises to implement and unskip",
+]
